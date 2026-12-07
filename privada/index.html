@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -155,6 +155,9 @@ footer.site{background:var(--oscuro);color:var(--claro);padding:clamp(56px,7vw,9
 .foot nav{display:flex;flex-wrap:wrap;gap:12px 30px}
 .foot nav a{font-weight:700;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;opacity:.8}
 .foot nav a:hover{opacity:1}
+.foot .ig{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,240,.5);color:var(--claro);transition:background .4s var(--ease),color .4s var(--ease),transform .4s var(--ease)}
+.foot .ig svg{width:20px;height:20px}
+.foot .ig:hover,.foot .ig:focus-visible{background:var(--claro);color:var(--oscuro);transform:translateY(-2px)}
 .legal{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;padding-top:24px;font-size:.82rem;opacity:.78}
 .legal a{text-decoration:none;margin-right:22px}
 .legal a:hover{text-decoration:underline}
@@ -388,7 +391,7 @@ body.lock-s{overflow:hidden}
 
 <footer class="site pvfoot">
   <div class="wrap">
-    <div class="foot"><img src="assets/l-0b40ea3a37.webp" alt="Sentirte®" width="1378" height="346"><nav aria-label="Pie"><a href="#experiencias">Las experiencias</a><a href="#" id="help" hidden>Ayuda</a></nav></div>
+    <div class="foot"><img src="assets/l-0b40ea3a37.webp" alt="Sentirte®" width="1378" height="346"><nav aria-label="Pie"><a href="#experiencias">Las experiencias</a><a href="#" id="help" hidden>Ayuda</a></nav><a class="ig" href="https://www.instagram.com/lauralojo_/" target="_blank" rel="noopener" aria-label="Instagram @lauralojo_"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a></div>
     <div class="legal"><span>© 2026 Sentirte®. Todos los derechos reservados.</span><span><a href="legal.html#es-privacy">Privacidad</a><a href="legal.html#es-terms">Condiciones de venta</a></span></div>
   </div>
 </footer>
