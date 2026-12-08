@@ -9,9 +9,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EFE8E1'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='46' fill='%235A4A3D'%3Es%3C/text%3E%3Ccircle cx='46' cy='15' r='4.5' fill='%23B79E8D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap"></noscript>
 <script>document.documentElement.classList.add('js');if(/[?&]static/.test(location.search))document.documentElement.classList.add('noanim');</script>
-<link rel="preload" as="image" href="assets/video-poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/video-poster.webp" fetchpriority="high">
 <style>
 :root{--oscuro:#5A4A3D;--acento:#D9BFB5;--principal:#B79E8D;--neutro:#EFE8E1;--claro:#FFFFF0;
   --line:rgba(90,74,61,.16);--ease:cubic-bezier(.22,.8,.2,1);--serif:'Playfair Display',Georgia,serif;--sans:'Quicksand',system-ui,sans-serif;
@@ -159,7 +159,9 @@ footer.site{background:var(--oscuro);color:var(--claro);padding:clamp(56px,7vw,9
 .foot .ig svg{width:20px;height:20px}
 .foot .ig:hover,.foot .ig:focus-visible{background:var(--claro);color:var(--oscuro);transform:translateY(-2px)}
 .legal{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;padding-top:24px;font-size:.82rem;opacity:.78}
-.legal a{text-decoration:none;margin-right:22px}
+.legal a{text-decoration:none;white-space:nowrap;margin-right:22px}
+.legal>span:last-child{display:flex;flex-wrap:wrap;gap:6px 0}
+footer.site .sl{background-image:url(assets/l-4aa8ce9a88.webp)}
 .legal a:hover{text-decoration:underline}
 
 
@@ -364,7 +366,7 @@ body.lock-s{overflow:hidden}
         <div class="sub rv" style="--d:400"><a class="more" href="#experiencias"><span>Elegir mi experiencia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a></div>
       </div>
       <!-- Video de bienvenida (~30 s). Reproducción voluntaria: nunca se inicia solo. -->
-      <div class="vwrap rv r" style="--d:200"><div class="leaf"><span class="vtag">Un mensaje de Laura</span><div class="in-clip"><div class="vwin" id="wvideo"><button class="vph hasposter" id="wph" aria-label="Reproducir el mensaje de bienvenida"><img class="vposter" src="assets/video-poster.jpg" alt="" decoding="async" onerror="this.parentNode.classList.remove(&quot;hasposter&quot;);this.remove()"><span class="breathe"><i></i><i></i><i></i></span><svg class="waves" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 560C220 400 380 720 640 560S1040 330 1300 500s240 60 340-30"/><path d="M-20 640C240 480 420 800 700 640S1100 420 1340 590s200 40 300-20"/><path d="M-20 480C200 330 360 640 620 490S1020 270 1280 430s260 80 360-10"/></svg><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l14-8.5z"/></svg></span></button></div></div></div></div>
+      <div class="vwrap rv r" style="--d:200"><div class="leaf"><span class="vtag">Un mensaje de Laura</span><div class="in-clip"><div class="vwin" id="wvideo"><button class="vph hasposter" id="wph" aria-label="Reproducir el mensaje de bienvenida"><img class="vposter" src="assets/video-poster.webp" alt="" decoding="async" onerror="this.parentNode.classList.remove(&quot;hasposter&quot;);this.remove()"><span class="breathe"><i></i><i></i><i></i></span><svg class="waves" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 560C220 400 380 720 640 560S1040 330 1300 500s240 60 340-30"/><path d="M-20 640C240 480 420 800 700 640S1100 420 1340 590s200 40 300-20"/><path d="M-20 480C200 330 360 640 620 490S1020 270 1280 430s260 80 360-10"/></svg><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l14-8.5z"/></svg></span></button></div></div></div></div>
     </div>
     <div class="pv-bar"><b>Bienvenida a Mi Espacio Sentirte®</b><button class="cta sm" id="again"><span>Ver de nuevo</span><i class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i></button></div>
   </div>
@@ -433,8 +435,8 @@ const CONFIG = {
 };
 const ICOS=["<path d=\"M17 12v24M31 12v24\"/>", "<path d=\"M7 24c5-8 11-12 17-12s12 4 17 12c-5 8-11 12-17 12S12 32 7 24z\"/><path d=\"M14 24c3 3 6 4 10 4s7-1 10-4\"/>", "<path d=\"M24 8v32M8 24h32M13 13l22 22M35 13L13 35\" opacity=\".55\"/>", "<path d=\"M10 32a14 14 0 0 1 28 0\"/><path d=\"M5 38h38M14 43h20\"/>", "<path d=\"M24 40S9 31 9 20a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 11-15 20-15 20z\"/>", "<path d=\"M6 38l12-20 8 12 5-8 11 16z\"/>"];
 let CONTENT = {
-  welcome:{src:'assets/videos/bienvenida.mp4',poster:'assets/videos/bienvenida-poster.jpg'}, farewell:{src:'assets/videos/despedida.mp4',poster:'assets/videos/despedida-poster.jpg'},
-  experiences:[{"id": "parar", "title": "Necesito parar", "img": "assets/exp-1.jpg", "src": "", "poster": "", "duration": ""}, {"id": "nadie", "title": "Necesito que nadie necesite nada de mí", "img": "assets/exp-2.jpg", "src": "", "poster": "", "duration": ""}, {"id": "espacio", "title": "Necesito espacio", "img": "assets/exp-3.jpg", "src": "", "poster": "", "duration": ""}, {"id": "soltar", "title": "Necesito soltar el día", "img": "assets/exp-4.jpg", "src": "", "poster": "", "duration": ""}, {"id": "volver", "title": "Necesito volver a mí", "img": "assets/exp-5.jpg", "src": "", "poster": "", "duration": ""}, {"id": "fuerte", "title": "Hoy necesito sentirme fuerte", "img": "assets/exp-6.jpg", "src": "", "poster": "", "duration": ""}]
+  welcome:{src:'assets/videos/bienvenida.mp4',poster:'assets/videos/bienvenida-poster.webp'}, farewell:{src:'assets/videos/despedida.mp4',poster:'assets/videos/despedida-poster.webp'},
+  experiences:[{"id": "parar", "title": "Necesito parar", "img": "assets/exp-1.webp", "src": "", "poster": "", "duration": ""}, {"id": "nadie", "title": "Necesito que nadie necesite nada de mí", "img": "assets/exp-2.webp", "src": "assets/videos/exp-2.mp4", "poster": "assets/videos/exp-2-poster.webp", "duration": ""}, {"id": "espacio", "title": "Necesito espacio", "img": "assets/exp-3.webp", "src": "", "poster": "", "duration": ""}, {"id": "soltar", "title": "Necesito soltar el día", "img": "assets/exp-4.webp", "src": "", "poster": "", "duration": ""}, {"id": "volver", "title": "Necesito volver a mí", "img": "assets/exp-5.webp", "src": "", "poster": "", "duration": ""}, {"id": "fuerte", "title": "Hoy necesito sentirme fuerte", "img": "assets/exp-6.webp", "src": "", "poster": "", "duration": ""}]
 };
 
 const $ = (s, c=document) => c.querySelector(s), $$ = (s, c=document) => [...c.querySelectorAll(s)];
