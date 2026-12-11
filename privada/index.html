@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head>
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -257,6 +257,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;op
 .tile:nth-child(2) .timg,.tile:nth-child(4) .timg{background:linear-gradient(200deg,var(--neutro),var(--principal))}
 .tile:nth-child(6) .timg{background:linear-gradient(180deg,var(--principal),var(--acento))}
 .tile .timg img{transition:transform 1.5s var(--ease)}
+.tile[data-id="nadie"] .timg img{object-position:42% 100%}
 .tile:hover .timg img{transform:scale(1.07)}
 .tile .tbody{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:clamp(20px,2.2vw,30px)}
 .tile h3{font-size:clamp(24px,2.3vw,34px);letter-spacing:-.04em;line-height:1.1}
