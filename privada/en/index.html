@@ -298,6 +298,15 @@ body.lock-s{overflow:hidden}
 .stage .vline{font-size:clamp(15px,1.45vw,19px);line-height:1.45;opacity:.78;margin:calc(-1 * clamp(14px,2vw,26px)) 0 clamp(18px,2.4vw,30px);max-width:46em}
 .stage .vprep{font-size:clamp(14px,1.25vw,17px);line-height:1.6;opacity:.8;margin-top:clamp(18px,2.2vw,28px);max-width:44em}
 .stage .vend{flex:0 0 100%;font-family:var(--serif,inherit);font-size:clamp(20px,2.2vw,30px);line-height:1.3;letter-spacing:-.02em;margin:0 0 8px}
+.stage .vaudio{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:clamp(22px,2.6vw,34px);padding-top:clamp(18px,2vw,26px);border-top:1px solid rgba(60,45,35,.16)}
+.stage .vaudio[hidden]{display:none}
+.stage .al{flex:0 0 100%;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.stage .ap{display:flex;align-items:center;gap:14px;flex:1 1 320px;min-width:0}
+.stage .apb{width:46px;height:46px;border-radius:50%;border:0;background:var(--sink,var(--oscuro));color:var(--sbg,var(--claro));display:grid;place-items:center;cursor:pointer;flex:none}
+.stage .apb svg{width:18px;height:18px}
+.stage .apb .i-pause{display:none}.stage .apb.on .i-play{display:none}.stage .apb.on .i-pause{display:block}
+.stage .apr{flex:1;min-width:0;accent-color:var(--sink,var(--oscuro));cursor:pointer}
+.stage .apt{font-size:13px;opacity:.75;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stage .vstage{position:relative;aspect-ratio:16/9;width:100%}
 .stage .vstage .leaf{position:absolute;inset:0}
 .after{display:none;margin-top:clamp(40px,5vw,64px);flex-wrap:wrap;gap:16px}
@@ -417,6 +426,12 @@ body.lock-s{overflow:hidden}
     <p class="vline" id="stLine" hidden></p>
     <div class="vstage"><div class="leaf"><div class="in-clip"><div class="vwin" id="player"></div></div></div></div>
     <p class="vprep" id="stPrep" hidden></p>
+    <div class="vaudio" id="stAudio" hidden>
+      <span class="al">Audio only</span>
+      <div class="ap"><button class="apb" id="apb" type="button" aria-label="Play the audio"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><input class="apr" id="apr" type="range" min="0" max="1000" value="0" aria-label="Audio position"><span class="apt" id="apt">0:00</span></div>
+      <audio id="stAud" preload="none"></audio>
+      <a class="cta ghost" id="stDL" href="#" download><span>Download audio</span><i class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></i></a>
+    </div>
     <!-- Mensaje de despedida (~20 s): opcional, aparece al terminar la práctica y nunca se inicia solo. -->
     <div class="after" id="after">
       <p class="vend" id="stEnd" hidden></p>
@@ -446,7 +461,7 @@ const CONFIG = {
 const ICOS=["<path d=\"M17 12v24M31 12v24\"/>", "<path d=\"M7 24c5-8 11-12 17-12s12 4 17 12c-5 8-11 12-17 12S12 32 7 24z\"/><path d=\"M14 24c3 3 6 4 10 4s7-1 10-4\"/>", "<path d=\"M24 8v32M8 24h32M13 13l22 22M35 13L13 35\" opacity=\".55\"/>", "<path d=\"M10 32a14 14 0 0 1 28 0\"/><path d=\"M5 38h38M14 43h20\"/>", "<path d=\"M24 40S9 31 9 20a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 11-15 20-15 20z\"/>", "<path d=\"M6 38l12-20 8 12 5-8 11 16z\"/>"];
 let CONTENT = {
   welcome:{src:'../assets/videos/bienvenida.mp4',poster:'../assets/videos/bienvenida-poster.webp'}, farewell:{src:'../assets/videos/despedida.mp4',poster:'../assets/videos/despedida-poster.webp'},
-  experiences:[{"id": "parar", "title": "I need to stop", "img": "../assets/exp-1.webp", "src": "../assets/videos/exp-1.mp4", "poster": "../assets/videos/exp-1-poster.webp", "duration": "", "line": "14 min · For when your body is still racing", "prep": "Find a place where you can move comfortably. Later you can stay on the floor, in a chair or on your bed, whichever you prefer.", "end": "Stay a moment longer before going back to your day."}, {"id": "nadie", "title": "I need no one to need anything from me", "img": "../assets/exp-2.webp", "src": "../assets/videos/exp-2.mp4", "poster": "../assets/videos/exp-2-poster.webp", "duration": "", "line": "13 min · For when you’ve been available to others for too long", "prep": "Find a quiet place where no one will interrupt you. A mat, a blanket or a chair is enough.", "end": "Before returning to everything else, stay a moment with yourself."}, {"id": "espacio", "title": "I need space", "img": "../assets/exp-3.webp", "src": "../assets/videos/exp-3.mp4", "poster": "../assets/videos/exp-3-poster.webp", "duration": "", "line": "13 min · For when everything takes up room and there’s little left for you", "prep": "You need a little free space to move with breadth. Comfortable clothes and, if you like, a mat.", "end": "Notice how much space there is now, and take it with you."}, {"id": "soltar", "title": "I need to let go of the day", "img": "../assets/exp-4.webp", "src": "", "poster": "", "duration": "", "line": "For when the day is over but you’re still carrying it", "prep": "Ideal at the end of the day. Find a quiet place and, if you can, dim the light. A mat or a blanket will help.", "end": "Let the day end here. Now it’s time to rest."}, {"id": "volver", "title": "I need to come back to myself", "img": "../assets/exp-5.webp", "src": "", "poster": "", "duration": "", "line": "To listen to yourself when everything outside is loud", "prep": "Find a place where you can be alone for a few minutes. Sit or lie down, whichever is more comfortable.", "end": "Take this listening with you into whatever comes next."}, {"id": "fuerte", "title": "Today I need to feel strong", "img": "../assets/exp-6.webp", "src": "", "poster": "", "duration": "", "line": "To recover your energy and trust your body", "prep": "You need space to move with energy, comfortable clothes and a mat. Listen to your body: you can go gentler at any moment.", "end": "Remember this feeling. It’s yours, and you can come back to it whenever you like."}]
+  experiences:[{"id": "parar", "title": "I need to stop", "img": "../assets/exp-1.webp", "src": "../assets/videos/exp-1.mp4", "poster": "../assets/videos/exp-1-poster.webp", "duration": "", "line": "14 min · For when your body is still racing", "prep": "Find a place where you can move comfortably. Later you can stay on the floor, in a chair or on your bed, whichever you prefer.", "end": "Stay a moment longer before going back to your day.", "audio": "../assets/audio/exp-1.m4a"}, {"id": "nadie", "title": "I need no one to need anything from me", "img": "../assets/exp-2.webp", "src": "../assets/videos/exp-2.mp4", "poster": "../assets/videos/exp-2-poster.webp", "duration": "", "line": "13 min · For when you’ve been available to others for too long", "prep": "Find a quiet place where no one will interrupt you. A mat, a blanket or a chair is enough.", "end": "Before returning to everything else, stay a moment with yourself.", "audio": "../assets/audio/exp-2.m4a"}, {"id": "espacio", "title": "I need space", "img": "../assets/exp-3.webp", "src": "../assets/videos/exp-3.mp4", "poster": "../assets/videos/exp-3-poster.webp", "duration": "", "line": "13 min · For when everything takes up room and there’s little left for you", "prep": "You need a little free space to move with breadth. Comfortable clothes and, if you like, a mat.", "end": "Notice how much space there is now, and take it with you.", "audio": "../assets/audio/exp-3.m4a"}, {"id": "soltar", "title": "I need to let go of the day", "img": "../assets/exp-4.webp", "src": "", "poster": "", "duration": "", "line": "For when the day is over but you’re still carrying it", "prep": "Ideal at the end of the day. Find a quiet place and, if you can, dim the light. A mat or a blanket will help.", "end": "Let the day end here. Now it’s time to rest."}, {"id": "volver", "title": "I need to come back to myself", "img": "../assets/exp-5.webp", "src": "", "poster": "", "duration": "", "line": "To listen to yourself when everything outside is loud", "prep": "Find a place where you can be alone for a few minutes. Sit or lie down, whichever is more comfortable.", "end": "Take this listening with you into whatever comes next."}, {"id": "fuerte", "title": "Today I need to feel strong", "img": "../assets/exp-6.webp", "src": "", "poster": "", "duration": "", "line": "To recover your energy and trust your body", "prep": "You need space to move with energy, comfortable clothes and a mat. Listen to your body: you can go gentler at any moment.", "end": "Remember this feeling. It’s yours, and you can come back to it whenever you like."}]
 };
 
 const $ = (s, c=document) => c.querySelector(s), $$ = (s, c=document) => [...c.querySelectorAll(s)];
@@ -622,9 +637,25 @@ function updateBye(){
   $('#byeOpen').disabled=!ok; $('#bye').hidden=!ok;
   $$('#grid .tile').forEach(t=>t.classList.toggle('seen',s.has(t.dataset.id)));
 }
+let curDone=null;
+(function(){
+  const au=$('#stAud'),apb=$('#apb'),apr=$('#apr'),apt=$('#apt');
+  const fmt=s=>{s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  apb.addEventListener('click',()=>{au.paused?au.play():au.pause()});
+  au.addEventListener('play',()=>{apb.classList.add('on');const vv=$('video',stage);if(vv)vv.pause();});
+  au.addEventListener('pause',()=>apb.classList.remove('on'));
+  au.addEventListener('loadedmetadata',()=>{apt.textContent='0:00 / '+fmt(au.duration)});
+  au.addEventListener('timeupdate',()=>{if(au.duration){apr.value=au.currentTime/au.duration*1000;apt.textContent=fmt(au.currentTime)+' / '+fmt(au.duration);if(au.currentTime/au.duration>=.9)curDone&&curDone(false);}});
+  au.addEventListener('ended',()=>{apb.classList.remove('on');after.classList.add('show');curDone&&curDone(true);});
+  apr.addEventListener('input',()=>{if(au.duration)au.currentTime=apr.value/1000*au.duration});
+  stage.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')au.pause();},true);
+})();
 function showStage(title,item,tone,onDone){
   opener=document.activeElement; markSeen(); stage.dataset.t=tone;
   $('#stTitle').textContent=title; after.classList.remove('show');
+  curDone=onDone; const au=$('#stAud'); au.pause(); $('#apt').textContent='0:00'; $('#apr').value=0;
+  if(item&&item.audio){au.preload='metadata';au.src=item.audio;const dl=$('#stDL');dl.href=item.audio;dl.setAttribute('download',(title||'audio')+' - Sentirte.m4a');$('#stAudio').hidden=false;}
+  else{au.removeAttribute('src');au.load();$('#stAudio').hidden=true;}
   [['#stLine','line'],['#stPrep','prep'],['#stEnd','end']].forEach(([q,k])=>{const el=$(q),t=(item&&item[k])||'';el.textContent=t;el.hidden=!t;});
   const v=mountMedia($('#player'),item);
   if(v){v.addEventListener('ended',()=>{after.classList.add('show');onDone&&onDone(true)});v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime/v.duration>=.9)onDone&&onDone(false)});}
@@ -641,7 +672,7 @@ function openExp(id,push=true){
 function openFarewell(){ if(!allSeen()) return; showStage(L.p_bye_h,CONTENT.farewell,0,null); }
 function closeExp(fromPop){
   if(!stage.classList.contains('open')) return;
-  const v=$('video',stage); if(v) v.pause();
+  const v=$('video',stage); if(v) v.pause(); $('#stAud').pause();
   stage.classList.remove('open');stage.setAttribute('aria-hidden','true');document.body.classList.remove('lock-s');
   if(!fromPop&&CONTENT.experiences.some(e=>'#'+e.id===location.hash)) history.back();
   hero.classList.add('collapsed');
