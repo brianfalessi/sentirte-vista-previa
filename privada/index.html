@@ -275,7 +275,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;op
 .ph.empty .ico{display:grid}
 .ico svg{width:30%;fill:none;stroke:var(--oscuro);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
 .pvfoot{background:var(--oscuro)}
-.stage{position:fixed;inset:0;z-index:80;overflow:auto;opacity:0;visibility:hidden;transform:translateY(34px);background:var(--sbg,var(--claro));color:var(--sink,var(--oscuro));transition:opacity .7s var(--ease),transform .9s var(--ease),visibility 0s .9s,background-color .8s}
+.stage{position:fixed;inset:0;z-index:80;overflow:auto;overflow-x:hidden;opacity:0;visibility:hidden;transform:translateY(34px);background:var(--sbg,var(--claro));color:var(--sink,var(--oscuro));transition:opacity .7s var(--ease),transform .9s var(--ease),visibility 0s .9s,background-color .8s}
 .stage.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .stage[data-t="1"],.stage[data-t="3"]{--sbg:var(--acento)}
 .stage[data-t="0"],.stage[data-t="4"]{--sbg:var(--neutro)}
@@ -295,6 +295,9 @@ body.lock-s{overflow:hidden}
 .back:hover i{transform:translateX(-4px)}
 .stage .logo img{height:38px;width:auto}
 .stage h2{font-size:clamp(34px,5.4vw,80px);letter-spacing:-.055em;line-height:1.04;margin-bottom:clamp(26px,3.4vw,44px)}
+.stage .vline{font-size:clamp(15px,1.45vw,19px);line-height:1.45;opacity:.78;margin:calc(-1 * clamp(14px,2vw,26px)) 0 clamp(18px,2.4vw,30px);max-width:46em}
+.stage .vprep{font-size:clamp(14px,1.25vw,17px);line-height:1.6;opacity:.8;margin-top:clamp(18px,2.2vw,28px);max-width:44em}
+.stage .vend{flex:0 0 100%;font-family:var(--serif,inherit);font-size:clamp(20px,2.2vw,30px);line-height:1.3;letter-spacing:-.02em;margin:0 0 8px}
 .stage .vstage{position:relative;aspect-ratio:16/9;width:100%}
 .stage .vstage .leaf{position:absolute;inset:0}
 .after{display:none;margin-top:clamp(40px,5vw,64px);flex-wrap:wrap;gap:16px}
@@ -411,9 +414,12 @@ body.lock-s{overflow:hidden}
       <a class="logo" href="#top" aria-label="Sentirte" tabindex="-1"><img src="assets/l-949e1862c5.webp" alt="" width="1378" height="346"></a>
     </div>
     <h2 id="stTitle" tabindex="-1"></h2>
+    <p class="vline" id="stLine" hidden></p>
     <div class="vstage"><div class="leaf"><div class="in-clip"><div class="vwin" id="player"></div></div></div></div>
+    <p class="vprep" id="stPrep" hidden></p>
     <!-- Mensaje de despedida (~20 s): opcional, aparece al terminar la práctica y nunca se inicia solo. -->
     <div class="after" id="after">
+      <p class="vend" id="stEnd" hidden></p>
       <button class="cta" id="bye" hidden><span>Un mensaje de Laura</span><i class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i></button>
       <button class="cta ghost" id="other"><span>Elegir otra experiencia</span><i class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></i></button>
     </div>
@@ -440,7 +446,7 @@ const CONFIG = {
 const ICOS=["<path d=\"M17 12v24M31 12v24\"/>", "<path d=\"M7 24c5-8 11-12 17-12s12 4 17 12c-5 8-11 12-17 12S12 32 7 24z\"/><path d=\"M14 24c3 3 6 4 10 4s7-1 10-4\"/>", "<path d=\"M24 8v32M8 24h32M13 13l22 22M35 13L13 35\" opacity=\".55\"/>", "<path d=\"M10 32a14 14 0 0 1 28 0\"/><path d=\"M5 38h38M14 43h20\"/>", "<path d=\"M24 40S9 31 9 20a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 11-15 20-15 20z\"/>", "<path d=\"M6 38l12-20 8 12 5-8 11 16z\"/>"];
 let CONTENT = {
   welcome:{src:'assets/videos/bienvenida.mp4',poster:'assets/videos/bienvenida-poster.webp'}, farewell:{src:'assets/videos/despedida.mp4',poster:'assets/videos/despedida-poster.webp'},
-  experiences:[{"id": "parar", "title": "Necesito parar", "img": "assets/exp-1.webp", "src": "assets/videos/exp-1.mp4", "poster": "assets/videos/exp-1-poster.webp", "duration": ""}, {"id": "nadie", "title": "Necesito que nadie necesite nada de mí", "img": "assets/exp-2.webp", "src": "assets/videos/exp-2.mp4", "poster": "assets/videos/exp-2-poster.webp", "duration": ""}, {"id": "espacio", "title": "Necesito espacio", "img": "assets/exp-3.webp", "src": "assets/videos/exp-3.mp4", "poster": "assets/videos/exp-3-poster.webp", "duration": ""}, {"id": "soltar", "title": "Necesito soltar el día", "img": "assets/exp-4.webp", "src": "", "poster": "", "duration": ""}, {"id": "volver", "title": "Necesito volver a mí", "img": "assets/exp-5.webp", "src": "", "poster": "", "duration": ""}, {"id": "fuerte", "title": "Hoy necesito sentirme fuerte", "img": "assets/exp-6.webp", "src": "", "poster": "", "duration": ""}]
+  experiences:[{"id": "parar", "title": "Necesito parar", "img": "assets/exp-1.webp", "src": "assets/videos/exp-1.mp4", "poster": "assets/videos/exp-1-poster.webp", "duration": "", "line": "14 min · Para cuando tu cuerpo sigue acelerado", "prep": "Buscá un lugar donde puedas moverte con comodidad. Más adelante vas a poder quedarte en el suelo, en una silla o en tu cama, como prefieras.", "end": "Quedate un momento más antes de seguir con tu día."}, {"id": "nadie", "title": "Necesito que nadie necesite nada de mí", "img": "assets/exp-2.webp", "src": "assets/videos/exp-2.mp4", "poster": "assets/videos/exp-2-poster.webp", "duration": "", "line": "13 min · Para cuando llevás demasiado tiempo disponible para los demás", "prep": "Buscá un lugar tranquilo donde nadie te interrumpa. Una esterilla, una manta o una silla son suficientes.", "end": "Antes de volver a todo lo demás, quedate un momento con vos."}, {"id": "espacio", "title": "Necesito espacio", "img": "assets/exp-3.webp", "src": "assets/videos/exp-3.mp4", "poster": "assets/videos/exp-3-poster.webp", "duration": "", "line": "13 min · Para cuando todo te ocupa y apenas queda lugar para vos", "prep": "Necesitás un poco de espacio libre para moverte con amplitud. Ropa cómoda y, si querés, una esterilla.", "end": "Notá cuánto espacio hay ahora, y llevalo con vos."}, {"id": "soltar", "title": "Necesito soltar el día", "img": "assets/exp-4.webp", "src": "", "poster": "", "duration": "", "line": "Para cuando el día terminó pero seguís llevándolo dentro", "prep": "Ideal para el final del día. Buscá un lugar tranquilo y, si podés, bajá la luz. Una esterilla o una manta te van a venir bien.", "end": "Dejá que el día termine acá. Ahora toca descansar."}, {"id": "volver", "title": "Necesito volver a mí", "img": "assets/exp-5.webp", "src": "", "poster": "", "duration": "", "line": "Para escucharte cuando todo lo de afuera hace ruido", "prep": "Buscá un lugar donde puedas estar a solas unos minutos. Sentate o acostate, como te resulte más cómodo.", "end": "Llevate esta escucha con vos a lo que viene."}, {"id": "fuerte", "title": "Hoy necesito sentirme fuerte", "img": "assets/exp-6.webp", "src": "", "poster": "", "duration": "", "line": "Para recuperar tu energía y confiar en tu cuerpo", "prep": "Necesitás espacio para moverte con energía, ropa cómoda y una esterilla. Escuchá a tu cuerpo: podés ir más suave en cualquier momento.", "end": "Recordá esta sensación. Es tuya, y podés volver a ella cuando quieras."}]
 };
 
 const $ = (s, c=document) => c.querySelector(s), $$ = (s, c=document) => [...c.querySelectorAll(s)];
@@ -619,6 +625,7 @@ function updateBye(){
 function showStage(title,item,tone,onDone){
   opener=document.activeElement; markSeen(); stage.dataset.t=tone;
   $('#stTitle').textContent=title; after.classList.remove('show');
+  [['#stLine','line'],['#stPrep','prep'],['#stEnd','end']].forEach(([q,k])=>{const el=$(q),t=(item&&item[k])||'';el.textContent=t;el.hidden=!t;});
   const v=mountMedia($('#player'),item);
   if(v){v.addEventListener('ended',()=>{after.classList.add('show');onDone&&onDone(true)});v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime/v.duration>=.9)onDone&&onDone(false)});}
   else setTimeout(()=>{after.classList.add('show');onDone&&onDone(true)},600);
