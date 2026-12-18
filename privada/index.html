@@ -258,7 +258,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;op
 .tile:nth-child(6) .timg{background:linear-gradient(180deg,var(--principal),var(--acento))}
 .tile .timg img{transition:transform 1.5s var(--ease)}
 .tile[data-id="nadie"] .timg img{object-position:42% 100%}
-.tile[data-id="espacio"] .timg img{object-position:50% 45%}
+.tile[data-id="espacio"] .timg img{object-position:50% 0%;transform-origin:50% 15%}
+.tile[data-id="parar"] .timg img{object-position:50% 0%;transform-origin:50% 30%}
 .tile:hover .timg img{transform:scale(1.07)}
 .tile .tbody{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:clamp(20px,2.2vw,30px)}
 .tile h3{font-size:clamp(24px,2.3vw,34px);letter-spacing:-.04em;line-height:1.1}
